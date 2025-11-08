@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Ledgers | Professional Bookkeeping Services</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --medium-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #64748b;
+            --teal: #0d9488;
+            --gold: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary-blue);
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--teal);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* Main Content Area */
+        .page {
+            display: none;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--medium-blue) 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--light-blue);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--teal);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #0b7a6f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--teal);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-gray);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light-gray);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin: 0 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--medium-blue) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--light-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Page Styles */
+        .page-header {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-content {
+            padding: 80px 0;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--dark-gray);
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--teal);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--teal);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            margin-bottom: 30px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 15px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .blog-image {
+            height: 200px;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+
+        /* Blog Article Pages */
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .article-header {
+            margin-bottom: 40px;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .article-body h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .article-body h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .article-body p {
+            margin-bottom: 15px;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        .article-body li {
+            margin-bottom: 8px;
+        }
+
+        .back-to-blog {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 5px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--teal);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background-color: var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Legal Pages */
+        .legal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .legal-content h2 {
+            margin-top: 30px;
+        }
+
+        .legal-content p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s;
+            }
+            
+            nav.active {
+                max-height: 300px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Precision<span>Ledgers</span></h1>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="pricing">Pricing</a></li>
+                    <li><a href="#" class="nav-link" data-page="blog">Resources</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Simplify Your Business Finances</h1>
+                <p>Professional bookkeeping services that deliver accuracy, reliability, and peace of mind for small to medium businesses.</p>
+                <a href="#" class="btn nav-link" data-page="contact">Get a Free Consultation</a>
+                <a href="#" class="btn btn-outline nav-link" data-page="services">Our Services</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Our Company</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Your Trusted Financial Partner</h3>
+                        <p>At Precision Ledgers, we understand that managing finances can be overwhelming for business owners. That's why we've dedicated ourselves to providing comprehensive bookkeeping solutions that allow you to focus on what you do best—growing your business.</p>
+                        <p>Founded in 2010, our team of certified professionals has helped hundreds of businesses streamline their financial operations, reduce costs, and make informed decisions based on accurate financial data.</p>
+                        <a href="#" class="btn nav-link" data-page="about">Learn More About Us</a>
+                    </div>
+                    <div class="about-image">
+                        <!-- Placeholder for image -->
+                        <div style="background-color: var(--medium-gray); height: 400px; display: flex; align-items: center; justify-content: center; color: var(--dark-gray);">
+                            <i class="fas fa-chart-line" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Bookkeeping Services</h3>
+                        <p>Comprehensive management of daily financial records, bank reconciliations, and financial statements to keep your business organized.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <h3>Payroll Management</h3>
+                        <p>Automated payroll processing, tax compliance, and detailed salary reports to ensure your team gets paid accurately and on time.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Tax Preparation</h3>
+                        <p>Expert year-end tax filing, compliance checks, and advisory services to maximize deductions and minimize liabilities.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Financial Reporting</h3>
+                        <p>Custom business reports, profit and loss statements, and balance sheets that provide insights into your financial health.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Small Business Advisory</h3>
+                        <p>Strategic budgeting, cash-flow planning, and cost optimization to help your business grow sustainably.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn nav-link" data-page="services">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Clients Say</h2>
+                </div>
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Precision Ledgers transformed our financial management. Their accurate bookkeeping and insightful reports helped us identify cost-saving opportunities we never knew existed."</p>
+                        <p class="testimonial-author">- Sarah Johnson, TechStart Inc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Simplify Your Finances?</h2>
+                <p>Contact us today for a complimentary consultation and discover how our bookkeeping services can benefit your business.</p>
+                <a href="#" class="btn nav-link" data-page="contact">Get Started Today</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="about" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>About Us</h1>
+                <p>Learn more about our company, mission, and the team behind Precision Ledgers</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Precision Ledgers was founded in 2010 by a team of certified public accountants who recognized a growing need for reliable, affordable bookkeeping services among small and medium-sized businesses. We noticed that many business owners were struggling with their financial records, which affected their ability to make informed decisions and grow their companies.</p>
+                        <p>What started as a small local practice has now grown into a respected firm serving clients across multiple states. Our commitment to accuracy, transparency, and personalized service has remained unchanged throughout our growth.</p>
+                        
+                        <h2>Mission & Vision</h2>
+                        <p><strong>Our Mission:</strong> To empower businesses with accurate financial data and insights, enabling them to make confident decisions and achieve sustainable growth.</p>
+                        <p><strong>Our Vision:</strong> To become the most trusted bookkeeping partner for small and medium businesses, recognized for our unwavering commitment to accuracy and client success.</p>
+                        
+                        <h2>Our Values</h2>
+                        <ul>
+                            <li><strong>Accuracy:</strong> We maintain meticulous attention to detail in all our work</li>
+                            <li><strong>Integrity:</strong> We operate with honesty and transparency in all client relationships</li>
+                            <li><strong>Innovation:</strong> We continuously adopt new technologies to improve our services</li>
+                            <li><strong>Partnership:</strong> We view ourselves as an extension of our clients' teams</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <!-- Placeholder for image -->
+                        <div style="background-color: var(--medium-gray); height: 600px; display: flex; align-items: center; justify-content: center; color: var(--dark-gray);">
+                            <i class="fas fa-users" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 80px;">
+                    <h2>Meet Our Team</h2>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Michael Roberts</h3>
+                        <p>Founder & CEO</p>
+                        <p>Michael is a Certified Public Accountant with over 15 years of experience in financial management and business advisory services.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Jennifer Lee</h3>
+                        <p>Head of Bookkeeping</p>
+                        <p>Jennifer leads our bookkeeping team with precision and expertise, ensuring all client accounts are managed accurately and efficiently.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>David Chen</h3>
+                        <p>Tax Specialist</p>
+                        <p>David specializes in tax preparation and planning, helping clients navigate complex tax regulations while maximizing their savings.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Sarah Williams</h3>
+                        <p>Client Relations Manager</p>
+                        <p>Sarah ensures our clients receive exceptional service and that their unique financial needs are understood and addressed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Our Services</h1>
+                <p>Comprehensive financial solutions tailored to your business needs</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Bookkeeping Services</h3>
+                        <p>We handle all aspects of your daily financial record-keeping, including transaction categorization, bank reconciliations, and maintaining accurate general ledgers. Our systematic approach ensures your financial data is always current and reliable.</p>
+                        <ul>
+                            <li>Daily transaction recording</li>
+                            <li>Bank and credit card reconciliations</li>
+                            <li>Accounts payable and receivable management</li>
+                            <li>Chart of accounts maintenance</li>
+                            <li>Monthly closing procedures</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <h3>Payroll Management</h3>
+                        <p>Our comprehensive payroll services ensure your employees are paid accurately and on time, while maintaining full compliance with tax regulations. We handle everything from calculating wages to filing payroll taxes.</p>
+                        <ul>
+                            <li>Automated payroll processing</li>
+                            <li>Tax withholding and filing</li>
+                            <li>Direct deposit setup</li>
+                            <li>Payroll tax compliance</li>
+                            <li>Detailed payroll reports</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Tax Preparation</h3>
+                        <p>Stay compliant and maximize your deductions with our expert tax preparation services. We handle all your business and personal tax filing needs while providing strategic advice to minimize your tax liability.</p>
+                        <ul>
+                            <li>Business tax return preparation</li>
+                            <li>Personal tax filing for business owners</li>
+                            <li>Tax planning and strategy</li>
+                            <li>IRS and state tax notice resolution</li>
+                            <li>Quarterly estimated tax calculations</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Financial Reporting</h3>
+                        <p>Gain valuable insights into your business performance with our customized financial reports. We transform your raw financial data into actionable information that supports strategic decision-making.</p>
+                        <ul>
+                            <li>Profit and loss statements</li>
+                            <li>Balance sheets</li>
+                            <li>Cash flow statements</li>
+                            <li>Budget vs. actual analysis</li>
+                            <li>Key performance indicator tracking</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Small Business Advisory</h3>
+                        <p>Go beyond basic bookkeeping with our strategic advisory services. We help you understand your financial position, plan for growth, and optimize your business operations for maximum profitability.</p>
+                        <ul>
+                            <li>Business budgeting and forecasting</li>
+                            <li>Cash flow management</li>
+                            <li>Cost reduction analysis</li>
+                            <li>Financial health assessments</li>
+                            <li>Growth strategy development</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Compliance & Audit Support</h3>
+                        <p>Ensure your business meets all financial reporting requirements with our compliance services. We help you prepare for audits and maintain proper documentation for regulatory purposes.</p>
+                        <ul>
+                            <li>Financial statement preparation</li>
+                            <li>Audit preparation assistance</li>
+                            <li>Regulatory compliance review</li>
+                            <li>Internal control evaluation</li>
+                            <li>Documentation management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Pricing Plans</h1>
+                <p>Transparent pricing designed to fit businesses of all sizes</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Basic</h3>
+                            <p>Perfect for startups and small businesses</p>
+                        </div>
+                        <div class="price">$299<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li>Monthly bookkeeping</li>
+                            <li>Bank reconciliation</li>
+                            <li>Basic financial statements</li>
+                            <li>Quarterly tax estimates</li>
+                            <li>Email support</li>
+                            <li>Up to 100 transactions/month</li>
+                        </ul>
+                        <a href="#" class="btn nav-link" data-page="contact">Get Started</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-header">
+                            <h3>Professional</h3>
+                            <p>Our most popular plan for growing businesses</p>
+                        </div>
+                        <div class="price">$599<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li>Everything in Basic, plus:</li>
+                            <li>Bi-weekly bookkeeping</li>
+                            <li>Accounts payable/receivable</li>
+                            <li>Advanced financial reports</li>
+                            <li>Payroll processing for up to 10 employees</li>
+                            <li>Priority support</li>
+                            <li>Up to 500 transactions/month</li>
+                            <li>Tax preparation support</li>
+                        </ul>
+                        <a href="#" class="btn nav-link" data-page="contact">Get Started</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Premium</h3>
+                            <p>Comprehensive solution for established businesses</p>
+                        </div>
+                        <div class="price">$999<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li>Everything in Professional, plus:</li>
+                            <li>Weekly bookkeeping</li>
+                            <li>Customized financial dashboards</li>
+                            <li>Strategic business advisory</li>
+                            <li>Unlimited payroll processing</li>
+                            <li>Dedicated account manager</li>
+                            <li>Unlimited transactions</li>
+                            <li>Full tax preparation services</li>
+                        </ul>
+                        <a href="#" class="btn nav-link" data-page="contact">Get Started</a>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 80px;">
+                    <h2>Custom Solutions</h2>
+                </div>
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <p>Don't see a plan that fits your needs? We offer customized packages tailored to your specific business requirements. Whether you need specialized industry expertise, project-based accounting, or a hybrid solution, we can create a plan that works for you.</p>
+                    <a href="#" class="btn nav-link" data-page="contact" style="margin-top: 30px;">Request a Custom Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog/Resources Page -->
+    <div id="blog" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Resources & Insights</h1>
+                <p>Expert advice and tips to help you manage your business finances</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-calendar-alt" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>March 15, 2023</span>
+                                <span>Tax Tips</span>
+                            </div>
+                            <h3>Understanding Quarterly Tax Deadlines for Small Businesses</h3>
+                            <p>Learn about the important quarterly tax deadlines that every small business owner should know to avoid penalties and stay compliant with IRS requirements.</p>
+                            <a href="#" class="btn read-more" data-article="article1" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-chart-pie" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>February 28, 2023</span>
+                                <span>Financial Management</span>
+                            </div>
+                            <h3>5 Essential Financial Reports Every Business Owner Should Review Monthly</h3>
+                            <p>Discover the key financial reports that provide critical insights into your business performance and how to interpret them to make better decisions.</p>
+                            <a href="#" class="btn read-more" data-article="article2" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-piggy-bank" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>February 10, 2023</span>
+                                <span>Cost Saving</span>
+                            </div>
+                            <h3>How Proper Bookkeeping Can Save Your Business Money</h3>
+                            <p>Explore the various ways that accurate bookkeeping practices can directly impact your bottom line by identifying savings opportunities and preventing financial errors.</p>
+                            <a href="#" class="btn read-more" data-article="article3" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-receipt" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>January 22, 2023</span>
+                                <span>Tax Deductions</span>
+                            </div>
+                            <h3>Commonly Overlooked Business Tax Deductions</h3>
+                            <p>Many business owners miss out on valuable tax deductions. Learn about the often-overlooked expenses that could lower your tax bill significantly.</p>
+                            <a href="#" class="btn read-more" data-article="article4" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-calculator" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>January 5, 2023</span>
+                                <span>Budgeting</span>
+                            </div>
+                            <h3>Creating a Realistic Business Budget for the New Year</h3>
+                            <p>Start the year right with a comprehensive guide to creating a business budget that aligns with your goals and helps you track progress throughout the year.</p>
+                            <a href="#" class="btn read-more" data-article="article5" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-shield-alt" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>December 18, 2022</span>
+                                <span>Security</span>
+                            </div>
+                            <h3>Protecting Your Financial Data: Best Practices for Small Businesses</h3>
+                            <p>With cyber threats on the rise, learn essential strategies to safeguard your financial information and prevent potential security breaches.</p>
+                            <a href="#" class="btn read-more" data-article="article6" style="margin-top: 15px; padding: 8px 20px;">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Article Pages -->
+    <div id="article1" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Understanding Quarterly Tax Deadlines for Small Businesses</h1>
+                <p>Stay compliant and avoid penalties with our comprehensive guide to quarterly tax deadlines</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="article-content">
+                    <div class="article-header">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> March 15, 2023</span>
+                            <span><i class="far fa-folder"></i> Tax Tips</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>For small business owners, staying on top of tax obligations is crucial for maintaining financial health and avoiding costly penalties. Unlike employees who have taxes withheld from each paycheck, business owners are responsible for making estimated tax payments throughout the year. These quarterly tax deadlines are non-negotiable, and missing them can result in substantial fines from the IRS.</p>
+                        
+                        <h2>Why Quarterly Taxes Matter</h2>
+                        <p>The U.S. tax system operates on a "pay-as-you-go" basis, which means the IRS expects to receive tax payments throughout the year as income is earned. For business owners, this translates to making estimated tax payments four times per year. These payments cover:</p>
+                        <ul>
+                            <li>Income tax</li>
+                            <li>Self-employment tax</li>
+                            <li>Alternative minimum tax</li>
+                            <li>Other taxes that may apply to your business</li>
+                        </ul>
+                        
+                        <h2>Key Quarterly Tax Deadlines</h2>
+                        <p>Mark these important dates on your calendar to ensure you never miss a quarterly tax payment:</p>
+                        
+                        <h3>First Quarter (January 1 - March 31)</h3>
+                        <p><strong>Payment Due: April 15</strong></p>
+                        <p>The first quarterly payment covers income earned from January through March. This deadline coincides with the annual tax filing deadline, which can make April a particularly busy month for business owners.</p>
+                        
+                        <h3>Second Quarter (April 1 - May 31)</h3>
+                        <p><strong>Payment Due: June 15</strong></p>
+                        <p>This payment covers income from April and May. Note that this quarter is only two months long, which can sometimes catch business owners by surprise.</p>
+                        
+                        <h3>Third Quarter (June 1 - August 31)</h3>
+                        <p><strong>Payment Due: September 15</strong></p>
+                        <p>The third quarterly payment covers summer months when many businesses experience seasonal fluctuations in revenue.</p>
+                        
+                        <h3>Fourth Quarter (September 1 - December 31)</h3>
+                        <p><strong>Payment Due: January 15 of the following year</strong></p>
+                        <p>This final estimated payment covers the last four months of the year. If you file your annual tax return by January 31 and pay the entire balance due, you may not need to make this payment.</p>
+                        
+                        <h2>Calculating Your Quarterly Payments</h2>
+                        <p>Determining how much to pay each quarter can be challenging, especially for businesses with fluctuating income. Here are three methods the IRS allows:</p>
+                        
+                        <h3>1. The 100% Rule</h3>
+                        <p>Pay 100% of the tax shown on your previous year's return, divided into four equal payments. This method is straightforward but may not be accurate if your income has changed significantly.</p>
+                        
+                        <h3>2. The 90% Rule</h3>
+                        <p>Pay 90% of your current year's tax liability. This requires estimating your annual income, which can be difficult but may result in more accurate payments.</p>
+                        
+                        <h3>3. The Annualized Income Method</h3>
+                        <p>This more complex method involves calculating your tax liability based on actual income received each quarter. It's particularly useful for businesses with seasonal income patterns.</p>
+                        
+                        <h2>Common Mistakes to Avoid</h2>
+                        <p>Many small business owners run into trouble with quarterly taxes by making these common errors:</p>
+                        <ul>
+                            <li><strong>Underestimating payments:</strong> This can lead to underpayment penalties, even if you pay the full amount when filing your annual return.</li>
+                            <li><strong>Missing deadlines:</strong> The IRS charges penalties for late payments, which accumulate until the payment is made.</li>
+                            <li><strong>Failing to adjust for income changes:</strong> If your business experiences significant growth, your quarterly payments should reflect this increase.</li>
+                            <li><strong>Not accounting for all tax types:</strong> Remember to include self-employment tax and any other applicable taxes in your calculations.</li>
+                        </ul>
+                        
+                        <h2>Tips for Managing Quarterly Taxes</h2>
+                        <p>Staying organized is key to successfully managing your quarterly tax obligations:</p>
+                        <ol>
+                            <li>Set aside funds regularly in a separate tax savings account</li>
+                            <li>Use accounting software to track income and estimate tax liability</li>
+                            <li>Work with a tax professional to ensure accuracy</li>
+                            <li>Mark all quarterly deadlines on your calendar with reminders</li>
+                            <li>Review your income quarterly and adjust payments as needed</li>
+                        </ol>
+                        
+                        <h2>What Happens If You Miss a Payment?</h2>
+                        <p>If you miss a quarterly tax deadline or underpay your estimated taxes, the IRS will typically charge an underpayment penalty. The penalty is calculated based on:</p>
+                        <ul>
+                            <li>The amount you underpaid</li>
+                            <li>The period the payment was late</li>
+                            <li>The current interest rate for underpayments</li>
+                        </ul>
+                        <p>While the penalty might seem small initially, it can add up over time, especially if you consistently miss payments.</p>
+                        
+                        <h2>Conclusion</h2>
+                        <p>Quarterly tax payments are an essential part of running a small business in the United States. By understanding the deadlines, calculating payments accurately, and staying organized throughout the year, you can avoid penalties and maintain good standing with the IRS. If you're unsure about your tax obligations or need help with calculations, consider working with a professional bookkeeping service like Precision Ledgers to ensure compliance and peace of mind.</p>
+                    </div>
+                    <div class="back-to-blog">
+                        <a href="#" class="btn nav-link" data-page="blog">Back to Resources</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="article2" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>5 Essential Financial Reports Every Business Owner Should Review Monthly</h1>
+                <p>Key insights into your business performance through regular financial review</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="article-content">
+                    <div class="article-header">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> February 28, 2023</span>
+                            <span><i class="far fa-folder"></i> Financial Management</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>Regular financial review is the cornerstone of sound business management. While daily operations keep you busy, taking time each month to analyze key financial reports can provide invaluable insights into your business's health and trajectory. These reports serve as your business's vital signs, indicating where you're thriving and where you might need to make adjustments.</p>
+                        
+                        <p>At Precision Ledgers, we've helped hundreds of business owners transform their financial management practices. Based on our experience, here are the five essential financial reports every business owner should review monthly:</p>
+                        
+                        <h2>1. Profit and Loss Statement (Income Statement)</h2>
+                        <p>The Profit and Loss Statement, also known as the Income Statement, is arguably the most important financial report for any business. It provides a snapshot of your company's profitability over a specific period, typically a month, quarter, or year.</p>
+                        
+                        <h3>What to Look For:</h3>
+                        <ul>
+                            <li><strong>Revenue trends:</strong> Is your income growing, stable, or declining?</li>
+                            <li><strong>Cost of Goods Sold (COGS):</strong> How do your direct costs compare to revenue?</li>
+                            <li><strong>Gross profit margin:</strong> Calculate (Revenue - COGS) / Revenue to understand your basic profitability</li>
+                            <li><strong>Operating expenses:</strong> Are there any unusual spikes in specific expense categories?</li>
+                            <li><strong>Net profit:</strong> The bottom line that indicates overall profitability</li>
+                        </ul>
+                        
+                        <h3>Key Questions to Ask:</h3>
+                        <ul>
+                            <li>Are my profit margins improving or declining?</li>
+                            <li>Which expenses are growing faster than revenue?</li>
+                            <li>How does this month's performance compare to the same period last year?</li>
+                        </ul>
+                        
+                        <h2>2. Balance Sheet</h2>
+                        <p>The Balance Sheet provides a snapshot of your company's financial position at a specific point in time. It follows the fundamental accounting equation: Assets = Liabilities + Equity.</p>
+                        
+                        <h3>What to Look For:</h3>
+                        <ul>
+                            <li><strong>Current assets vs. current liabilities:</strong> This ratio indicates short-term financial health</li>
+                            <li><strong>Accounts receivable aging:</strong> How long does it take customers to pay you?</li>
+                            <li><strong>Debt levels:</strong> Is your business becoming over-leveraged?</li>
+                            <li><strong>Owner's equity:</strong> Is the business building value over time?</li>
+                        </ul>
+                        
+                        <h3>Key Questions to Ask:</h3>
+                        <ul>
+                            <li>Is my business maintaining a healthy balance between assets and liabilities?</li>
+                            <li>Are accounts receivable growing faster than sales (indicating collection issues)?</li>
+                            <li>How is my debt-to-equity ratio trending?</li>
+                        </ul>
+                        
+                        <h2>3. Cash Flow Statement</h2>
+                        <p>Many profitable businesses fail due to cash flow problems. The Cash Flow Statement tracks the movement of cash in and out of your business, categorized into operating, investing, and financing activities.</p>
+                        
+                        <h3>What to Look For:</h3>
+                        <ul>
+                            <li><strong>Operating cash flow:</strong> Is your core business generating cash?</li>
+                            <li><strong>Cash from investing activities:</strong> Are you making strategic investments in equipment or other assets?</li>
+                            <li><strong>Cash from financing:</strong> Are you taking on or repaying debt, or bringing in new investment?</li>
+                            <li><strong>Net change in cash:</strong> The overall impact on your cash position</li>
+                        </ul>
+                        
+                        <h3>Key Questions to Ask:</h3>
+                        <ul>
+                            <li>Is my operating cash flow positive and growing?</li>
+                            <li>Do I have enough cash to cover upcoming expenses?</li>
+                            <li>What are the primary sources and uses of cash in my business?</li>
+                        </ul>
+                        
+                        <h2>4. Accounts Receivable Aging Report</h2>
+                        <p>This report categorizes your outstanding invoices by how long they've been unpaid. It's essential for managing cash flow and identifying potential collection problems early.</p>
+                        
+                        <h3>What to Look For:</h3>
+                        <ul>
+                            <li><strong>Current invoices:</strong> Payments not yet due</li>
+                            <li><strong>1-30 days past due:</strong> Slightly overdue but typically collectible</li>
+                            <li><strong>31-60 days past due:</strong> Requiring follow-up action</li>
+                            <li><strong>61-90 days past due:</strong> At risk of becoming bad debt</li>
+                            <li><strong>Over 90 days past due:</strong> Likely uncollectible without significant effort</li>
+                        </ul>
+                        
+                        <h3>Key Questions to Ask:</h3>
+                        <ul>
+                            <li>What percentage of my receivables are overdue?</li>
+                            <li>Are there specific customers with consistent payment issues?</li>
+                            <li>Do I need to adjust my credit or collection policies?</li>
+                        </ul>
+                        
+                        <h2>5. Budget vs. Actual Report</h2>
+                        <p>This comparison report shows how your actual financial performance measures up against your budgeted expectations. It's one of the most powerful tools for financial management and course correction.</p>
+                        
+                        <h3>What to Look For:</h3>
+                        <ul>
+                            <li><strong>Revenue variances:</strong> Are you meeting sales targets?</li>
+                            <li><strong>Expense variances:</strong> Where are you over or under budget?</li>
+                            <li><strong>Significant deviations:</strong> Which variances require investigation?</li>
+                        </ul>
+                        
+                        <h3>Key Questions to Ask:</h3>
+                        <ul>
+                            <li>Why did certain revenues or expenses differ from expectations?</li>
+                            <li>Do I need to adjust my budget based on new information?</li>
+                            <li>What operational changes can I make to improve alignment with my budget?</li>
+                        </ul>
+                        
+                        <h2>Implementing a Monthly Financial Review Process</h2>
+                        <p>Creating a consistent monthly review process will help you get the most value from these reports:</p>
+                        
+                        <h3>1. Schedule Regular Review Sessions</h3>
+                        <p>Block time in your calendar each month—typically a few days after month-end when reports are available—to review your financials without interruption.</p>
+                        
+                        <h3>2. Create a Standard Review Checklist</h3>
+                        <p>Develop a consistent process for reviewing each report, noting observations, questions, and action items.</p>
+                        
+                        <h3>3. Look for Patterns and Trends</h3>
+                        <p>Compare current results to previous periods and identify emerging patterns that might require attention.</p>
+                        
+                        <h3>4. Share Insights with Key Team Members</h3>
+                        <p>Involve relevant team members in discussing financial results and developing action plans.</p>
+                        
+                        <h3>5. Document Decisions and Action Items</h3>
+                        <p>Keep a record of insights gained and decisions made during each review session.</p>
+                        
+                        <h2>Conclusion</h2>
+                        <p>Regular monthly review of these five essential financial reports will transform how you understand and manage your business. Rather than being reactive to financial challenges, you'll develop the ability to anticipate issues, identify opportunities, and make informed decisions that drive sustainable growth.</p>
+                        
+                        <p>If you need assistance generating or interpreting these reports, our team at Precision Ledgers can help. We specialize in providing small businesses with clear, actionable financial information that supports strategic decision-making.</p>
+                    </div>
+                    <div class="back-to-blog">
+                        <a href="#" class="btn nav-link" data-page="blog">Back to Resources</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="article3" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>How Proper Bookkeeping Can Save Your Business Money</h1>
+                <p>Discover the financial benefits of accurate record-keeping beyond basic compliance</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="article-content">
+                    <div class="article-header">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> February 10, 2023</span>
+                            <span><i class="far fa-folder"></i> Cost Saving</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>Many business owners view bookkeeping as a necessary evil—a compliance requirement that consumes time and resources without delivering tangible value. However, this perspective overlooks the significant financial benefits that proper bookkeeping can provide. Beyond simply keeping track of numbers, effective bookkeeping serves as a powerful tool for identifying savings opportunities, optimizing operations, and driving profitability.</p>
+                        
+                        <p>In this article, we'll explore the various ways that accurate bookkeeping can directly impact your bottom line, often saving businesses far more than the cost of the bookkeeping services themselves.</p>
+                        
+                        <h2>1. Maximizing Tax Deductions</h2>
+                        <p>One of the most direct ways proper bookkeeping saves money is by ensuring you claim all eligible tax deductions. Without detailed, organized records, many business owners miss out on valuable deductions that could significantly reduce their tax liability.</p>
+                        
+                        <h3>Commonly Missed Deductions:</h3>
+                        <ul>
+                            <li><strong>Home office expenses:</strong> Many entrepreneurs qualify for but fail to claim this deduction</li>
+                            <li><strong>Vehicle expenses:</strong> Proper mileage tracking can lead to substantial savings</li>
+                            <li><strong>Business-related education:</strong> Courses, workshops, and certifications that maintain or improve skills</li>
+                            <li><strong>Startup costs:</strong> Expenses incurred before officially launching your business</li>
+                            <li><strong>Retirement contributions:</strong> SEP IRAs and other plans offer significant tax advantages</li>
+                        </ul>
+                        
+                        <h3>Case Study:</h3>
+                        <p>A client of ours who runs a consulting business was previously using a basic spreadsheet to track expenses. After switching to our professional bookkeeping services, we identified $8,200 in additional deductible expenses in the first year alone, resulting in tax savings of approximately $2,500.</p>
+                        
+                        <h2>2. Preventing Costly Errors</h2>
+                        <p>Financial errors can be expensive, whether they result in late payment fees, tax penalties, or missed growth opportunities. Proper bookkeeping reduces the risk of these costly mistakes.</p>
+                        
+                        <h3>Common Financial Errors:</h3>
+                        <ul>
+                            <li><strong>Late payment penalties:</strong> Missing tax or loan payment deadlines</li>
+                            <li><strong>Duplicate payments:</strong> Paying the same invoice twice</li>
+                            <li><strong>Data entry mistakes:</strong> Transposition errors that distort financial reporting</li>
+                            <li><strong>Bank reconciliation errors:</strong> Leading to overdraft fees or missed fraudulent activity</li>
+                        </ul>
+                        
+                        <p>According to industry data, small businesses lose an average of $1,200 per year due to late payment fees alone. Proper bookkeeping systems with built-in reminders and reconciliation processes can virtually eliminate these unnecessary expenses.</p>
+                        
+                        <h2>3. Improving Cash Flow Management</h2>
+                        <p>Cash flow problems are a leading cause of small business failure. Accurate bookkeeping provides the visibility needed to manage cash flow effectively, identifying patterns and potential shortfalls before they become crises.</p>
+                        
+                        <h3>Cash Flow Benefits:</h3>
+                        <ul>
+                            <li><strong>Faster invoicing:</strong> Systematic bookkeeping ensures timely billing</li>
+                            <li><strong>Better collection processes:</strong> Identifying overdue accounts quickly</li>
+                            <li><strong>Strategic payment timing:</strong> Optimizing when to pay vendors</li>
+                            <li><strong>Identifying seasonal patterns:</strong> Preparing for slow periods in advance</li>
+                        </ul>
+                        
+                        <h3>Real-World Example:</h3>
+                        <p>A retail client was experiencing significant cash flow challenges during their off-season. Through detailed bookkeeping analysis, we identified that they were consistently over-ordering inventory during slow months. By adjusting their purchasing patterns based on this insight, they reduced inventory costs by 22% and eliminated their need for short-term loans during slow periods.</p>
+                        
+                        <h2>4. Reducing Operational Costs</h2>
+                        <p>Detailed financial records make it easier to identify areas where operational costs can be reduced without impacting quality or service.</p>
+                        
+                        <h3>Cost Reduction Opportunities:</h3>
+                        <ul>
+                            <li><strong>Vendor analysis:</strong> Identifying opportunities for volume discounts or better pricing</li>
+                            <li><strong>Expense categorization:</strong> Spotting unnecessary or redundant expenses</li>
+                            <li><strong>Efficiency metrics:</strong> Tracking cost per unit, customer, or project</li>
+                            <li><strong>Technology optimization:</strong> Identifying underutilized software subscriptions or services</li>
+                        </ul>
+                        
+                        <p>One of our manufacturing clients discovered through detailed expense tracking that they were maintaining three separate project management software subscriptions with significant overlap in functionality. By consolidating to a single platform, they saved over $600 per month.</p>
+                        
+                        <h2>5. Supporting Strategic Decision-Making</h2>
+                        <p>Accurate financial data enables better business decisions, from pricing strategies to expansion plans. Without reliable numbers, you're essentially guessing about your business's direction.</p>
+                        
+                        <h3>Strategic Benefits:</h3>
+                        <ul>
+                            <li><strong>Informed pricing decisions:</strong> Understanding true costs to set profitable prices</li>
+                            <li><strong>Investment prioritization:</strong> Allocating resources to the most profitable areas</li>
+                            <li><strong>Growth planning:</strong> Identifying the optimal timing and approach for expansion</li>
+                            <li><strong>Performance benchmarking:</strong> Comparing your metrics to industry standards</li>
+                        </ul>
+                        
+                        <h2>6. Saving Time That Could Be Spent on Revenue Generation</h2>
+                        <p>Perhaps the most overlooked benefit of professional bookkeeping is the time it frees up for business owners to focus on revenue-generating activities.</p>
+                        
+                        <h3>Time Savings Calculation:</h3>
+                        <p>Consider how many hours you or your staff spend each month on:</p>
+                        <ul>
+                            <li>Data entry and categorization</li>
+                            <li>Bank reconciliation</li>
+                            <li>Invoice creation and tracking</li>
+                            <li>Financial report generation</li>
+                            <li>Tax preparation and filing</li>
+                        </ul>
+                        
+                        <p>If these tasks consume 10-20 hours per month (a conservative estimate for many small businesses), that's 120-240 hours annually that could be redirected toward business development, customer service, or product improvement.</p>
+                        
+                        <h2>7. Enhancing Business Valuation</h2>
+                        <p>If you ever plan to sell your business or seek investment, proper bookkeeping significantly increases your company's value. Buyers and investors pay premium prices for businesses with clean, organized financial records that demonstrate stability and growth potential.</p>
+                        
+                        <h3>Valuation Impact:</h3>
+                        <ul>
+                            <li><strong>Higher multiple:</strong> Businesses with professional financials often command higher valuation multiples</li>
+                            <li><strong>Faster due diligence:</strong> Streamlined sale processes with fewer renegotiations</li>
+                            <li><strong>Increased buyer confidence:</strong> Reduced perception of risk</li>
+                        </ul>
+                        
+                        <h2>Implementing Cost-Saving Bookkeeping Practices</h2>
+                        <p>To start realizing these financial benefits, consider these practical steps:</p>
+                        
+                        <h3>1. Choose the Right System</h3>
+                        <p>Select bookkeeping software or services that match your business's complexity and growth trajectory.</p>
+                        
+                        <h3>2. Establish Consistent Processes</h3>
+                        <p>Create standardized procedures for recording transactions, categorizing expenses, and reconciling accounts.</p>
+                        
+                        <h3>3. Regular Review and Analysis</h3>
+                        <p>Don't just record numbers—regularly analyze them for insights and opportunities.</p>
+                        
+                        <h3>4. Seek Professional Help When Needed</h3>
+                        <p>Consider outsourcing to professionals when bookkeeping becomes too time-consuming or complex.</p>
+                        
+                        <h2>Conclusion</h2>
+                        <p>Proper bookkeeping is far more than a compliance exercise—it's a strategic tool that can significantly impact your bottom line. From maximizing tax deductions to improving cash flow and supporting better decisions, the financial benefits often far exceed the costs. By investing in accurate, systematic bookkeeping, you're not just keeping records; you're building a foundation for sustainable profitability and growth.</p>
+                        
+                        <p>At Precision Ledgers, we've helped countless businesses transform their financial management practices and unlock hidden savings. If you're ready to explore how professional bookkeeping could benefit your business, contact us for a complimentary financial review.</p>
+                    </div>
+                    <div class="back-to-blog">
+                        <a href="#" class="btn nav-link" data-page="blog">Back to Resources</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Get in touch to discuss how we can help your business thrive</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h2>Let's Start the Conversation</h2>
+                        <p>We're here to answer any questions you may have about our services and how they can benefit your business. Reach out to us and we'll respond as soon as possible.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Our Office</h4>
+                                    <p>123 Financial District, Suite 500<br>San Francisco, CA 94105</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@precisionledgers.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4>Business Hours</h4>
+                                    <p>Monday - Friday: 9:00 AM - 6:00 PM PST</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="(555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company Name</label>
+                                <input type="text" id="company" class="form-control" placeholder="Your Company">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Interest</label>
+                                <select id="service" class="form-control">
+                                    <option value="">Select a service</option>
+                                    <option value="bookkeeping">Bookkeeping Services</option>
+                                    <option value="payroll">Payroll Management</option>
+                                    <option value="tax">Tax Preparation</option>
+                                    <option value="reporting">Financial Reporting</option>
+                                    <option value="advisory">Business Advisory</option>
+                                    <option value="custom">Custom Solution</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Precision Ledgers</h3>
+                    <p>Professional bookkeeping services designed to help your business thrive with accurate financial management and strategic insights.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                        <li><a href="#" class="nav-link" data-page="pricing">Pricing</a></li>
+                        <li><a href="#" class="nav-link" data-page="blog">Resources</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="services">Bookkeeping</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Payroll Management</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Tax Preparation</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Financial Reporting</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Business Advisory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial District, Suite 500</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@precisionledgers.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Precision Ledgers. All Rights Reserved. | <a href="#" id="privacy-link">Privacy Policy</a> | <a href="#" id="terms-link">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Pages (Hidden Modals) -->
+    <div id="privacy-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; overflow-y: auto;">
+        <div style="background: white; margin: 50px auto; padding: 30px; max-width: 800px; border-radius: 10px; position: relative;">
+            <button id="close-privacy" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            <h2>Privacy Policy</h2>
+            <p>Last updated: March 15, 2023</p>
+            
+            <h3>Information We Collect</h3>
+            <p>We collect information you provide directly to us, such as when you create an account, use our services, or contact us for support. This may include:</p>
+            <ul>
+                <li>Personal identification information (Name, email address, phone number, etc.)</li>
+                <li>Business information (company name, industry, size, etc.)</li>
+                <li>Financial information necessary to provide our services</li>
+                <li>Communication records between you and Precision Ledgers</li>
+            </ul>
+            
+            <h3>How We Use Your Information</h3>
+            <p>We use the information we collect to:</p>
+            <ul>
+                <li>Provide, maintain, and improve our services</li>
+                <li>Process transactions and send related information</li>
+                <li>Respond to your comments, questions, and requests</li>
+                <li>Send you technical notices, updates, and support messages</li>
+                <li>Monitor and analyze trends, usage, and activities in connection with our services</li>
+            </ul>
+            
+            <h3>Information Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties except as described in this policy. This does not include trusted third parties who assist us in operating our website, conducting our business, or servicing you, so long as those parties agree to keep this information confidential.</p>
+            
+            <h3>Data Security</h3>
+            <p>We implement appropriate technical and organizational security measures designed to protect your personal information against accidental or unlawful destruction, loss, alteration, unauthorized disclosure, or access.</p>
+            
+            <h3>Changes to This Policy</h3>
+            <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new privacy policy on this page and updating the "Last updated" date.</p>
+            
+            <h3>Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us at privacy@precisionledgers.com.</p>
+        </div>
+    </div>
+
+    <div id="terms-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; overflow-y: auto;">
+        <div style="background: white; margin: 50px auto; padding: 30px; max-width: 800px; border-radius: 10px; position: relative;">
+            <button id="close-terms" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            <h2>Terms of Service</h2>
+            <p>Last updated: March 15, 2023</p>
+            
+            <h3>Agreement to Terms</h3>
+            <p>By accessing or using Precision Ledgers' services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing our services.</p>
+            
+            <h3>Services Description</h3>
+            <p>Precision Ledgers provides bookkeeping, payroll, tax preparation, financial reporting, and business advisory services. The specific services to be provided will be outlined in a separate service agreement between Precision Ledgers and the client.</p>
+            
+            <h3>Client Responsibilities</h3>
+            <p>As a client, you agree to:</p>
+            <ul>
+                <li>Provide accurate, complete, and timely information necessary for us to perform our services</li>
+                <li>Maintain appropriate records and documentation to support financial transactions</li>
+                <li>Review all reports and documents we provide in a timely manner</li>
+                <li>Notify us of any changes in your business that may affect our services</li>
+            </ul>
+            
+            <h3>Fees and Payment</h3>
+            <p>Fees for our services are outlined in your service agreement. Payment is due according to the terms specified in the agreement. Late payments may be subject to interest charges or suspension of services.</p>
+            
+            <h3>Confidentiality</h3>
+            <p>We will maintain the confidentiality of all client information in accordance with our Privacy Policy and applicable laws. We will not disclose confidential information to third parties without your consent, except as required by law.</p>
+            
+            <h3>Limitation of Liability</h3>
+            <p>Precision Ledgers' liability for any claim arising out of or relating to our services shall be limited to the amount of fees paid by the client for the specific services giving rise to the claim during the six-month period preceding the claim.</p>
+            
+            <h3>Governing Law</h3>
+            <p>These Terms shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions.</p>
+            
+            <h3>Changes to Terms</h3>
+            <p>We reserve the right to modify these terms at any time. We will provide notice of material changes to the terms by posting the updated terms on our website and updating the "Last updated" date.</p>
+            
+            <h3>Contact Information</h3>
+            <p>Questions about these Terms of Service should be sent to us at legal@precisionledgers.com.</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+            
+            // Page navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    nav.classList.remove('active');
+                    
+                    // Get the target page
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show target page, hide others
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Read More buttons for blog articles
+            const readMoreButtons = document.querySelectorAll('.read-more');
+            
+            readMoreButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target article
+                    const targetArticle = this.getAttribute('data-article');
+                    
+                    // Update active nav link to Resources
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    document.querySelector('.nav-link[data-page="blog"]').classList.add('active');
+                    
+                    // Show target article, hide others
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    document.getElementById(targetArticle).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // FAQ accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    faqItem.classList.toggle('active');
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            // Legal pages modal functionality
+            const privacyLink = document.getElementById('privacy-link');
+            const termsLink = document.getElementById('terms-link');
+            const privacyModal = document.getElementById('privacy-modal');
+            const termsModal = document.getElementById('terms-modal');
+            const closePrivacy = document.getElementById('close-privacy');
+            const closeTerms = document.getElementById('close-terms');
+            
+            if (privacyLink) {
+                privacyLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    privacyModal.style.display = 'block';
+                });
+            }
+            
+            if (termsLink) {
+                termsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    termsModal.style.display = 'block';
+                });
+            }
+            
+            if (closePrivacy) {
+                closePrivacy.addEventListener('click', function() {
+                    privacyModal.style.display = 'none';
+                });
+            }
+            
+            if (closeTerms) {
+                closeTerms.addEventListener('click', function() {
+                    termsModal.style.display = 'none';
+                });
+            }
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === privacyModal) {
+                    privacyModal.style.display = 'none';
+                }
+                if (e.target === termsModal) {
+                    termsModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
